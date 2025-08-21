@@ -1,0 +1,55 @@
+﻿# --- Build artifacts ---
+**/bin/
+**/obj/
+**/out/
+**/artifacts/
+**/[Rr]elease*/
+**/[Dd]ebug*/
+**/app.publish/
+**/publish/
+*.log
+
+# --- Visual Studio / IDE ---
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.iml
+
+# --- NuGet ---
+*.nupkg
+*.snupkg
+packages/
+
+# --- Test results ---
+TestResults/
+*.coverage
+*.coveragexml
+
+# --- Tools / Profiling ---
+*.psess
+*.vsp
+*.vspx
+
+# --- Windows junk ---
+Thumbs.db
+Desktop.ini
+
+# --- Publish profiles (usually local/secrets) ---
+*.pubxml
+*.pubxml.user
+
+# --- Setup/installer files (skip your generated installer) ---
+# If you keep installers next to the project, ignore them:
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.msm
+*.msp
+# Caution: ignoring all EXEs is broad. If you prefer, comment the next line
+# and list your installer by name (e.g., MyAppSetup.exe)
+*.exe

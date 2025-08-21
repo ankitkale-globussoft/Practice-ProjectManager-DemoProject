@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="Practice_ProjectManager.Views.RegisterView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:Practice_ProjectManager.Views"   
+        xmlns:vm="clr-namespace:Practice_ProjectManager.ViewModels">
+    <UserControl.DataContext>
+        <vm:RegisterViewModel />
+    </UserControl.DataContext>
+    <Grid MouseDown="Grid_MouseDown">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="2*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+
+                    <TextBlock Text="ProjectManager Pro" FontSize="26" FontWeight="Bold" TextAlignment="Center">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1565C0" Offset="0.0"/>
+                                <GradientStop Color="#318CE7" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+
+                    </TextBlock>
+
+                    <Image Source="/Assets/Images/register-image.png" Height="200" Width="200" Stretch="Uniform" />
+
+                    <TextBlock Text="Your Projects, One Account Away." FontSize="12" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="300" Foreground="Gray">
+                    </TextBlock>
+                </StackPanel>
+            </Viewbox>
+        </Grid>
+
+        <Grid Grid.Column="1">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#ADD8E6" Offset="0.0"/>
+                    <GradientStop Color="#E0FFFF" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+                <TextBlock Text="Register Now" FontSize="35" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Username"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock Text="{Binding UsernameError}" Foreground="Red" FontSize="12" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Password"/>
+                <PasswordBox x:Name="PasswordBox" PasswordChanged="PasswordBox_PasswordChanged" Margin="0,0,0,10"/>
+                <TextBlock Text="{Binding PasswordError}" Foreground="Red" FontSize="12" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Select Role"/>
+                <ComboBox ItemsSource="{Binding Roles}" SelectedItem="{Binding SelectedRole}" FontSize="24" Margin="0,0,0,10"/>
+                <TextBlock Text="{Binding RoleError}" Foreground="Red" FontSize="12" Margin="0,0,0,10"/>
+
+                <Button Content="Register" Command="{Binding RegisterCommand}" />
+
+                <Button Content="Back to Login" Command="{Binding GoToLoginCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>
